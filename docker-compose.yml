@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: bookmanager
+      POSTGRES_USER: bookuser
+      POSTGRES_PASSWORD: bookpass
+    ports:
+      - "5432:5432"          # optional: lets you connect from your laptop (pgAdmin, psql)
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # keeps data when containers are removed
+    healthcheck:             # "healthy" only once Postgres accepts connections
+      test: ["CMD-SHELL", "pg_isready -U bookuser -d bookmanager"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  backend:
+    build: ./app             # uses app/Dockerfile
+    environment:
+      # These override application.properties. Note "db", not "localhost".
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/bookmanager
+      SPRING_DATASOURCE_USERNAME: bookuser
+      SPRING_DATASOURCE_PASSWORD: bookpass
+      # Read from the .env file beside this compose file; empty if missing
+      GOOGLE_BOOKS_API_KEY: ${GOOGLE_BOOKS_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy   # don't start Spring until Postgres is ready
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./book-manager-ui # uses book-manager-ui/Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"            # open http://localhost:4200, same URL as ng serve
+
+volumes:
+  pgdata:

@@ -1,0 +1,45 @@
+# Root .gitignore for book-manager
+# app/.gitignore and book-manager-ui/.gitignore still apply inside their own
+# folders. This file covers the whole repo and backs them up.
+
+# ---------- Secrets ----------
+# Holds GOOGLE_BOOKS_API_KEY and anything else private. Never commit it.
+.env
+.env.*
+!.env.example
+
+# ---------- Spring Boot / Maven (app/) ----------
+target/
+.mvn/wrapper/maven-wrapper.jar
+*.log
+HELP.md
+
+# ---------- Angular / Node (book-manager-ui/) ----------
+node_modules/
+dist/
+.angular/
+out-tsc/
+coverage/
+npm-debug.log*
+
+# ---------- Docker ----------
+# Personal overrides to docker-compose.yml (e.g. different ports on your machine)
+docker-compose.override.yml
+
+# ---------- IDEs and editors ----------
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.factorypath
+.sts4-cache/
+*.sublime-workspace
+.history/
+
+# ---------- OS files ----------
+.DS_Store
+Thumbs.db
+desktop.ini

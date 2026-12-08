@@ -34,7 +34,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "4200:80"            # open http://localhost:4200, same URL as ng serve
+      - "80:80"            # open http://localhost:4200, same URL as ng serve
 
 volumes:
   pgdata:

@@ -6,7 +6,7 @@ import { Book, CreateBookRequest } from './book.model';
 @Injectable({ providedIn: 'root' })
 export class BookService {
   private http = inject(HttpClient);
-  private baseUrl = 'http://localhost:8080/api/books';
+  private baseUrl = '/api/books';
 
   getAll(): Observable<Book[]> {
     return this.http.get<Book[]>(this.baseUrl);

@@ -29,6 +29,8 @@ WORKDIR /src
 COPY mvnw .
 COPY .mvn .mvn
 
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
+
 # Copy the build definition: dependencies, Spring Boot version, plugins.
 COPY pom.xml .
 

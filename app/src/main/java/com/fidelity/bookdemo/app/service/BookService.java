@@ -29,6 +29,7 @@ public class BookService {
         return bookRepo.save(book);
     }
 
+    @Transactional
     public Book finishBook(long id) {
         Book book = bookRepo.findById(id)
                 .orElseThrow(() -> new BookNotFoundException(id));

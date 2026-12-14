@@ -25,8 +25,9 @@ Angular UI (:4200)  ──HTTP/JSON──▶  Spring Boot API (:8080)  ──JPA
 ```
 book-manager/
 ├── README.md               ← you are here
-├── DOCKER-GUIDE.md         ← how the Docker setup works, step by step
-├── book-manager-guide.md   ← tutorial the app was built from
+├── GUIDE-BUILD-APP.md      ← tutorial the app was built from
+├── GUIDE-DOCKER.md         ← how the Docker setup works, step by step
+├── GUIDE-AWS-DEPLOYMENT.md ← deploying to AWS: EC2, then S3, ECR and RDS
 ├── docker-compose.yml      ← runs db + backend + frontend together
 ├── .env                    ← your secrets (create it; never committed)
 ├── app/                    ← Spring Boot API
@@ -101,7 +102,7 @@ The API address is set in `book-manager-ui/src/app/books/book.service.ts`:
 private baseUrl = 'http://localhost:8080/api/books';
 ```
 
-This works on your laptop, both with `ng serve` and with Docker. Before deploying anywhere else, switch it to the relative path `/api/books`. See [DOCKER-GUIDE.md, section 8.1](DOCKER-GUIDE.md#81-use-a-relative-api-url-in-angular) for the change and the matching `proxy.conf.json`.
+This works on your laptop, both with `ng serve` and with Docker. Before deploying anywhere else, switch it to the relative path `/api/books`. See [GUIDE-DOCKER.md, section 8.1](GUIDE-DOCKER.md#81-use-a-relative-api-url-in-angular) for the change and the matching `proxy.conf.json`.
 
 The backend only accepts browser requests from `http://localhost:4200` (CORS, set in `app/src/main/java/com/fidelity/bookdemo/app/config/WebConfig.java`). If you serve the UI from another address, add it there.
 
@@ -126,7 +127,7 @@ Then open <http://localhost:4200>. Stop with `Ctrl+C` or `docker compose down`.
 
 > If you still have the older `book-manager-db` container from the tutorial, stop it first (`docker stop book-manager-db`). Both use port 5432.
 
-For how each Dockerfile and the compose file work, plus troubleshooting, see **[DOCKER-GUIDE.md](DOCKER-GUIDE.md)**.
+For how each Dockerfile and the compose file work, plus troubleshooting, see **[GUIDE-DOCKER.md](GUIDE-DOCKER.md)**. To deploy to AWS, see **[GUIDE-AWS-DEPLOYMENT.md](GUIDE-AWS-DEPLOYMENT.md)**.
 
 ### Option B: Run locally (for development)
 

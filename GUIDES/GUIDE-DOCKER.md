@@ -239,7 +239,7 @@ volumes:
 
 **Why it's built this way**
 
-- **Same credentials** as the `docker run` command in `book-manager-guide.md` (Step 3.1), so nothing in `application.properties` has to change.
+- **Same credentials** as the `docker run` command in `GUIDE-BUILD-APP.md` (Step 3.1), so nothing in `application.properties` has to change.
 - **Environment variables override properties.** Spring Boot's *relaxed binding* maps `SPRING_DATASOURCE_URL` to `spring.datasource.url`, and environment variables beat `application.properties`. Your local setup keeps working with `localhost`, while in Docker the backend uses `db`.
 - **`depends_on` + `condition: service_healthy`:** a plain `depends_on` only waits for the db container to *start*, not for Postgres to be *ready*. The healthcheck runs `pg_isready` until Postgres accepts connections, so Spring doesn't crash on startup.
 - **`ports: "HOST:CONTAINER"`:** `"4200:80"` means port 4200 on your laptop goes to nginx's port 80 in the container.
@@ -430,4 +430,5 @@ The Dockerfiles now hold the "how to build" knowledge, so the CI pipeline stays 
 5. **Push images** to a registry. On AWS that's **Amazon ECR**.
 6. **Deploy:** for example ECS (Fargate), with the database on **Amazon RDS for PostgreSQL** instead of a container, and secrets from Secrets Manager.
 
-On AWS, the same images run with different environment variables (a new `SPRING_DATASOURCE_URL` pointing at RDS, for example). This is why the configuration comes from environment variables and not hardcoded values.
+On AWS, the same images run with different environment variables (a new `SPRING_DATASOURCE_URL` pointing at RDS, for example). This is why the configuration comes from environment variables and not hardcoded values. [GUIDE-AWS-DEPLOYMENT.md](GUIDE-AWS-DEPLOYMENT.md) walks through a first version of this by hand.
+

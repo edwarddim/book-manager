@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Book, CreateBookRequest } from './book.model';
+import { Book, BookSuggestion, CreateBookRequest } from './book.model';
 
 @Injectable({ providedIn: 'root' })
 export class BookService {
@@ -22,5 +22,10 @@ export class BookService {
 
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  search(query: string): Observable<BookSuggestion[]> {
+    const params = new HttpParams().set('q', query);
+    return this.http.get<BookSuggestion[]>(`${this.baseUrl}/search`, { params });
   }
 }

@@ -1,0 +1,41 @@
+<section class="card">
+  <h2>Search Google Books</h2>
+  <form [formGroup]="form" (ngSubmit)="search()">
+    <div class="row">
+      <input formControlName="query" placeholder="Search by title, author, ISBN…" />
+      <button type="submit" [disabled]="form.invalid || loading()">
+        {{ loading() ? 'Searching…' : 'Search' }}
+      </button>
+    </div>
+    @if (form.controls.query.touched && form.controls.query.invalid) {
+      <small class="error">Enter a search term (max 200 characters).</small>
+    }
+  </form>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (searched() && !loading() && results().length === 0 && !error()) {
+    <p>No results found.</p>
+  }
+
+  @if (results().length > 0) {
+    <ul class="results">
+      @for (book of results(); track book.googleId) {
+        <li>
+          @if (book.thumbnailUrl) {
+            <img [src]="book.thumbnailUrl" [alt]="book.title" />
+          } @else {
+            <div class="no-cover">No cover</div>
+          }
+          <div class="info">
+            <strong>{{ book.title }}</strong>
+            <span>{{ book.author }}</span>
+            <span class="pages">{{ book.pages ? book.pages + ' pages' : 'Page count unknown' }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>
